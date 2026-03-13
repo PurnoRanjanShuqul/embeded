@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Embedded Systems Professional Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#0c0c18;
+  --card:#151528;
+  --card2:#1c1c35;
+  --accent1:#8b5cf6;
+  --accent2:#6d28d9;
+  --accent3:#a78bfa;
+  --success:#22c55e;
+  --danger:#ef4444;
+  --text:#e5e7eb;
+  --muted:#9ca3af;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:'Inter',sans-serif;
+  background:radial-gradient(circle at top left,#1a1a3a,#0c0c18 60%);
+  color:var(--text);
+}
+
+/* HEADER */
+
+header{
+  padding:25px 40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.title{
+  font-size:22px;
+  font-weight:600;
+}
+
+.subtitle{
+  font-size:13px;
+  color:var(--muted);
+}
+
+.top-stats{
+  display:flex;
+  gap:15px;
+}
+
+.mini-card{
+  background:var(--card);
+  padding:15px 20px;
+  border-radius:14px;
+  text-align:center;
+  min-width:90px;
+  box-shadow:0 0 15px rgba(139,92,246,0.2);
+}
+
+.mini-card h3{
+  margin:0;
+  color:var(--accent3);
+}
+
+/* MAIN PROGRESS */
+
+.main-progress{
+  margin:20px 40px;
+  background:var(--card);
+  padding:30px;
+  border-radius:20px;
+  box-shadow:0 0 30px rgba(139,92,246,0.2);
+}
+
+.progress-container{
+  height:14px;
+  background:#2a2a45;
+  border-radius:20px;
+  overflow:hidden;
+  margin:15px 0 25px 0;
+}
+
+.progress-bar{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,var(--accent1),var(--accent2));
+  transition:0.4s ease;
+}
+
+.stat-row{
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.stat-card{
+  flex:1;
+  background:var(--card2);
+  padding:20px;
+  border-radius:15px;
+  text-align:center;
+}
+
+/* CONTROLS */
+
+.controls{
+  margin:25px 40px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+input[type="text"]{
+  flex:1;
+  padding:12px;
+  border-radius:12px;
+  border:none;
+  background:var(--card);
+  color:white;
+}
+
+button{
+  padding:12px 18px;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:500;
+  transition:0.3s;
+}
+
+.btn-primary{
+  background:linear-gradient(90deg,var(--accent1),var(--accent2));
+  color:white;
+}
+
+.btn-danger{
+  background:var(--danger);
+  color:white;
+}
+
+/* DOMAIN SECTIONS */
+
+.section{
+  margin:20px 40px;
+  background:var(--card);
+  border-radius:18px;
+  overflow:hidden;
+  transition:0.3s;
+}
+
+.section-header{
+  padding:18px 25px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  cursor:pointer;
+}
+
+.section-title{
+  font-weight:600;
+}
+
+.section-progress{
+  font-size:13px;
+  color:var(--accent3);
+}
+
+.section-content{
+  display:none;
+  padding:20px 30px;
+  border-top:1px solid #2a2a45;
+}
+
+.section-content h4{
+  margin-bottom:8px;
+  margin-top:18px;
+  color:var(--accent3);
+}
+
+.section-content label{
+  display:block;
+  margin-bottom:6px;
+  cursor:pointer;
+  transition:0.2s;
+}
+
+.section-content input{
+  margin-right:10px;
+}
+
+.completed{
+  color:var(--success);
+  text-decoration:line-through;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+  header, .main-progress, .controls, .section{
+    margin:15px;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="title">🚀 Embedded Systems Professional Roadmap</div>
+    <div class="subtitle">From Beginner to Expert Engineer</div>
+  </div>
+  <div class="top-stats">
+    <div class="mini-card">
+      <h3 id="miniCompleted">0</h3>
+      <small>Completed</small>
+    </div>
+    <div class="mini-card">
+      <h3 id="miniPercent">0%</h3>
+      <small>Progress</small>
+    </div>
+  </div>
+</header>
+
+<div class="main-progress">
+  <h3>Overall Progress</h3>
+  <div class="progress-container">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+  <div class="stat-row">
+    <div class="stat-card">
+      <h2 id="completedCount">0</h2>
+      <small>Completed</small>
+    </div>
+    <div class="stat-card">
+      <h2 id="remainingCount">0</h2>
+      <small>Remaining</small>
+    </div>
+    <div class="stat-card">
+      <h2 id="totalCount">0</h2>
+      <small>Total Topics</small>
+    </div>
+  </div>
+</div>
+
+<div class="controls">
+  <input type="text" id="search" placeholder="Search topics...">
+  <button class="btn-primary" onclick="expandAll()">Expand All</button>
+  <button class="btn-primary" onclick="collapseAll()">Collapse All</button>
+  <button class="btn-danger" onclick="resetProgress()">Reset</button>
+</div>
+
+<div id="sections"></div>
+
+<script>
+const roadmap = {
+"Stage 0: Engineering Foundations": {
+"Mathematics":[
+"Binary & Hex","Boolean Algebra","Bitwise Operations",
+"Fixed vs Floating Point","Modular Arithmetic"
+],
+"Electronics":[
+"Ohm’s Law","Kirchhoff’s Laws","RC Circuits",
+"AC vs DC","Signal Basics","Noise & EMI"
+],
+"Digital Logic":[
+"Logic Gates","Flip-Flops","Counters",
+"Finite State Machines"
+]
+},
+"Stage 1: C Programming Mastery":{
+"Core C":[
+"Variables","Data Types","Control Structures",
+"Functions","Arrays","Structures","Enums"
+],
+"Pointers & Memory":[
+"Pointers","Pointer Arithmetic","Stack vs Heap",
+"Dynamic Memory","Memory Layout"
+],
+"Advanced C":[
+"Bit Manipulation","Volatile","Const Correctness",
+"Macros","Linker Concepts","Compiler Optimization"
+]
+},
+"Stage 2: Architecture & MCU":{
+"Computer Architecture":[
+"CPU Registers","Instruction Cycle",
+"Memory Map","Interrupt Handling"
+],
+"Microcontrollers":[
+"GPIO","Timers","ADC","DAC","PWM",
+"UART","SPI","I2C","CAN","Watchdog"
+],
+"Datasheet Reading":[
+"Register Maps","Timing Diagrams",
+"Electrical Characteristics"
+]
+},
+"Stage 3: Embedded Systems Core":{
+"Peripheral Programming":[
+"Register-Level Programming","Bit Masking",
+"Interrupt Service Routine","DMA Basics"
+],
+"Communication Protocols":[
+"UART","SPI","I2C","CAN","USB Basics"
+]
+},
+"Stage 4: RTOS & Real-Time":{
+"RTOS Core":[
+"Tasks","Scheduling","Context Switching",
+"Semaphores","Mutex","Queues"
+],
+"Advanced RTOS":[
+"Priority Inversion","Memory Pools",
+"Software Timers"
+]
+},
+"Stage 5: Debugging & Tools":{
+"Debugging":[
+"JTAG","SWD","GDB",
+"Logic Analyzer","Oscilloscope"
+],
+"Testing":[
+"Unit Testing","Integration Testing",
+"Hardware-in-Loop"
+]
+},
+"Stage 6: Advanced & Production":{
+"System Design":[
+"Requirement Analysis","HAL Design",
+"Driver Architecture","Error Handling"
+],
+"Security":[
+"Secure Boot","Flash Encryption",
+"Firmware Signing","OTA Updates"
+],
+"Optimization":[
+"Memory Optimization","Code Profiling",
+"Performance Tuning"
+]
+}
+};
+
+let total=0;
+
+function init(){
+const container=document.getElementById("sections");
+
+for(let stage in roadmap){
+
+const section=document.createElement("div");
+section.className="section";
+
+const header=document.createElement("div");
+header.className="section-header";
+header.innerHTML=`<div class="section-title">${stage}</div>
+<div class="section-progress" id="progress-${stage}"></div>`;
+header.onclick=()=>toggle(section);
+
+const content=document.createElement("div");
+content.className="section-content";
+
+for(let topic in roadmap[stage]){
+const topicTitle=document.createElement("h4");
+topicTitle.textContent=topic;
+content.appendChild(topicTitle);
+
+roadmap[stage][topic].forEach(sub=>{
+total++;
+const label=document.createElement("label");
+const checkbox=document.createElement("input");
+checkbox.type="checkbox";
+checkbox.dataset.id=stage+"-"+topic+"-"+sub;
+checkbox.checked=localStorage.getItem(checkbox.dataset.id)==="true";
+
+if(checkbox.checked) label.classList.add("completed");
+
+checkbox.onchange=()=>{
+localStorage.setItem(checkbox.dataset.id,checkbox.checked);
+label.classList.toggle("completed");
+update();
+};
+
+label.appendChild(checkbox);
+label.append(sub);
+content.appendChild(label);
+});
+}
+
+section.appendChild(header);
+section.appendChild(content);
+container.appendChild(section);
+}
+
+document.getElementById("totalCount").innerText=total;
+update();
+}
+
+function toggle(section){
+const content=section.querySelector(".section-content");
+content.style.display=content.style.display==="block"?"none":"block";
+}
+
+function expandAll(){
+document.querySelectorAll(".section-content")
+.forEach(c=>c.style.display="block");
+}
+
+function collapseAll(){
+document.querySelectorAll(".section-content")
+.forEach(c=>c.style.display="none");
+}
+
+function resetProgress(){
+if(confirm("Reset all progress?")){
+localStorage.clear();
+location.reload();
+}
+}
+
+function update(){
+const checkboxes=document.querySelectorAll("input[type=checkbox]");
+const completed=[...checkboxes].filter(c=>c.checked).length;
+const remaining=total-completed;
+const percent=Math.round((completed/total)*100);
+
+document.getElementById("completedCount").innerText=completed;
+document.getElementById("remainingCount").innerText=remaining;
+document.getElementById("miniCompleted").innerText=completed;
+document.getElementById("miniPercent").innerText=percent+"%";
+document.getElementById("progressBar").style.width=percent+"%";
+
+for(let stage in roadmap){
+const boxes=[...document.querySelectorAll(`input[data-id^="${stage}"]`)];
+const done=boxes.filter(b=>b.checked).length;
+document.getElementById(`progress-${stage}`).innerText=
+`${done}/${boxes.length}`;
+}
+}
+
+document.getElementById("search").addEventListener("input",function(){
+const term=this.value.toLowerCase();
+document.querySelectorAll(".section-content label").forEach(label=>{
+label.style.display=label.innerText.toLowerCase().includes(term)
+?"block":"none";
+});
+});
+
+init();
+</script>
+
+</body>
+</html>
